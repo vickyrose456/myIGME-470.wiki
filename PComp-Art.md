@@ -3,6 +3,7 @@
 Sources:
 https://www.smithsonianmag.com/smart-news/interactive-digital-art-museum-opens-tokyo-180969439/
 https://borderless.teamlab.art/ew/iwa-waterparticles/
+https://blog.adafruit.com/2018/07/14/interactive-digital-art-museum-in-tokyo/
 
 Link to Video: 
 ***
@@ -11,7 +12,7 @@ Link to Video:
 
 ## What is it:
 ***
-
+This art piece (Rock where People Gather) is one of the many that are included in the Interactive Digital Art Museum in Tokyo. The Mori Building digital art museum combines elements of nature with technology and art to create beautiful pieces of digital art like the one you see in the video above. The world of the museum consists of 520 computers that generate simulations along with 470 advanced projectors within over 107,000 sq. ft. of space. The Rock where People Gather is one of five zones within the museum and showcases an image of a water flowing onto a rock. When people come into this zone, they become one with the rock so the water reacts to the person. Throughout the museum there are 50 interactive displays that all flow into each other to create one seamless world. 
 
 
 ## Who Created it and How:
