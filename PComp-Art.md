@@ -1,13 +1,14 @@
 ### **PComp Art**
 
 Sources:
-https://www.smithsonianmag.com/smart-news/interactive-digital-art-museum-opens-tokyo-180969439/
-https://borderless.teamlab.art/ew/iwa-waterparticles/
-https://blog.adafruit.com/2018/07/14/interactive-digital-art-museum-in-tokyo/
+* https://www.smithsonianmag.com/smart-news/interactive-digital-art-museum-opens-tokyo-180969439/
+* https://borderless.teamlab.art/ew/iwa-waterparticles/
+* https://blog.adafruit.com/2018/07/14/interactive-digital-art-museum-in-tokyo/
 
 Link to Video: 
 ***
-![](https://borderless.teamlab.art/ew/iwa-waterparticles/)
+https://borderless.teamlab.art/ew/iwa-waterparticles/
+
 
 
 ## What is it:
