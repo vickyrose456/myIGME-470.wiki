@@ -4,11 +4,11 @@ Sources:
 * https://www.smithsonianmag.com/smart-news/interactive-digital-art-museum-opens-tokyo-180969439/
 * https://borderless.teamlab.art/ew/iwa-waterparticles/
 * https://blog.adafruit.com/2018/07/14/interactive-digital-art-museum-in-tokyo/
+* https://borderless.teamlab.art/ew/iwa-waterparticles/
 
 Link to Video: 
 ***
-https://borderless.teamlab.art/ew/iwa-waterparticles/
-
+* https://www.youtube.com/watch?v=9wlG-GnYN4c&ab_channel=teamLab
 
 
 ## What is it:
