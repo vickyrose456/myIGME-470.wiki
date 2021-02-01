@@ -23,6 +23,7 @@ The interactive art piece that is shown above was created by multiple people. **
 
 ## The audience it is aimed at:
 
+This piece and the entire museum are aimed towards everyone from any culture. 
  
 ## What kind of experience it is creating:
 
