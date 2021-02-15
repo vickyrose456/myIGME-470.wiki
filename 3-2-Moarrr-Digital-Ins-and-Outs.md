@@ -8,4 +8,4 @@ It was challenging at some points on where to plug things in to get the Arduino 
 
 #Image:
 
-
+Switch with blue light.
