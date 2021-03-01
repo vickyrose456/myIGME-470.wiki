@@ -5,7 +5,7 @@ The Goal of this project is to get the user to keep wanting to go back and turn 
 The lights will be blinking until a button is pressed. Once a button has been pressed, a second will go by and the interaction will begin. A random light will keep blinking until the correct button is pushed. 
 
 # Narrative, issues, discoveries, results
-I once again had issues figuring out which wire should be placed in which port and so on. I discovered that there is a function that can choose a random pin, although I did not use it for this project. 
+Once I had all of the wires, buttons and LED's connected to the board, I had a hard time figuring out how to make the LED's stop blinking when a button was pushed. I am still having  difficulties getting the code right so that the LED stops blinking when pressed and then one continues to blink until the correct button is pushed.
 
 # Process & result photos and video/s. Any video (with title and credits) should be linked and embedded in the blog post.
 https://drive.google.com/drive/u/2/folders/1iCf1DQZftRcakvL51QFC7hfyZPQcj792
@@ -51,7 +51,7 @@ void loop() {
 
 
   //make the lights blink until button is pressed
-  while(button2State == LOW || button1State == LOW)
+  while(button1State == LOW || button2State == LOW)
   {
     digitalWrite(ledPin1, HIGH);
     delay(100);
@@ -62,37 +62,32 @@ void loop() {
     digitalWrite(ledPin2,LOW);
     delay(100);
   }
-  //turn the lights off and wait a sec
-  digitalWrite(ledPin1, LOW);
-  digitalWrite(ledPin2,LOW);
-  delay(2000);
-
- 
+    
+  if(button1State == HIGH || button2State == HIGH)
+  {
+    //turn the lights off and wait a sec
+    digitalWrite(ledPin1, LOW);
+    digitalWrite(ledPin2,LOW);
     //if random number is less than 5, make the white light blink until the white button is pushed
     if(randNum < 5)
     {
-      if(button1State == LOW)
-      {
         digitalWrite(ledPin1, HIGH);
         delay(100);
         digitalWrite(ledPin1,LOW);
         delay(100);
-      }else
+      if(button1State == HIGH)
       {
         digitalWrite(ledPin1,LOW);
         delay(2000);
         randNum = random(1,10);
     }
-    //if the random number is greater than/equal to 5, make the red light turn on until the red button is pushed.  
-    if(randNum >= 5)
+    }else
     {
-      if(button2State == LOW)
-      {
         digitalWrite(ledPin2, HIGH);
         delay(100);
         digitalWrite(ledPin2,LOW);
         delay(100);
-      }else
+      if(button2State == HIGH)
       {
         digitalWrite(ledPin2,LOW);
       delay(2000);
@@ -100,5 +95,7 @@ void loop() {
         }
       
       }
-    }
+
+  } 
+    
 }
