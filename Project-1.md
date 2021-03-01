@@ -16,6 +16,7 @@ I once again had issues figuring out which wire should be placed in which port a
 # Code
 
 
+
 // constants won't change. They're used here to set pin numbers:
 const int buttonPin1 = 2;     // the number of the pushbutton pin
 const int ledPin1 =  5;      // the number of the LED pin
@@ -67,55 +68,38 @@ void loop() {
   digitalWrite(ledPin2,LOW);
   delay(2000);
 
-  while(true)
-  {
+ 
     //if random number is less than 5, make the white light blink until the white button is pushed
     if(randNum < 5)
     {
-      while(button1State == LOW)
+      if(button1State == LOW)
       {
         digitalWrite(ledPin1, HIGH);
         delay(100);
         digitalWrite(ledPin1,LOW);
         delay(100);
-      }
-      digitalWrite(ledPin1, LOW);
-      delay(2000);
-      randNum = random(1,10);
+      }else
+      {
+        digitalWrite(ledPin1,LOW);
+        delay(2000);
+        randNum = random(1,10);
     }
-    //if the random number is greater than/equal to 5, make the green light turn on until the red button is pushed.  
+    //if the random number is greater than/equal to 5, make the red light turn on until the red button is pushed.  
     if(randNum >= 5)
     {
-      while(button2State == LOW)
+      if(button2State == LOW)
       {
         digitalWrite(ledPin2, HIGH);
         delay(100);
         digitalWrite(ledPin2,LOW);
         delay(100);
-      }
-      digitalWrite(ledPin2,LOW);
+      }else
+      {
+        digitalWrite(ledPin2,LOW);
       delay(2000);
       randNum = random(1,10);
-    }  
-  }
-
-
-
-  // check if the pushbutton is pressed. If it is, the buttonState is HIGH:
-  if (button1State == HIGH) {
-    // turn LED on:
-    digitalWrite(ledPin1, HIGH);
-  } else {
-    // turn LED off:
-    digitalWrite(ledPin1, LOW);
-  }
-
-  // check if the pushbutton is pressed. If it is, the buttonState is HIGH:
-  if (button2State == HIGH) {
-    // turn LED on:
-    digitalWrite(ledPin2, HIGH);
-  } else {
-    // turn LED off:
-    digitalWrite(ledPin2, LOW);
-  }
+        }
+      
+      }
+    }
 }
