@@ -79,7 +79,7 @@ void loop() {
       {
         digitalWrite(ledPin1,LOW);
         delay(2000);
-        randNum = random(1,10);
+        
     }
     }else
     {
@@ -91,7 +91,7 @@ void loop() {
       {
         digitalWrite(ledPin2,LOW);
       delay(2000);
-      randNum = random(1,10);
+      
         }
       
       }
