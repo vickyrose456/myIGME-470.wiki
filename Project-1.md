@@ -7,13 +7,13 @@ The lights will be blinking until a button is pressed. Once a button has been pr
 # Narrative, issues, discoveries, results
 I once again had issues figuring out which wire should be placed in which port and so on. I discovered that there is a function that can choose a random pin, although I did not use it for this project. 
 
-#Process & result photos and video/s. Any video (with title and credits) should be linked and embedded in the blog post.
+# Process & result photos and video/s. Any video (with title and credits) should be linked and embedded in the blog post.
 
-#circuit diagram/schematic
+# circuit diagram/schematic
 
-#citation/s of any inspired-by work and clutch technical references
+# citation/s of any inspired-by work and clutch technical references
 
-#Code
+# Code
 
 
 // constants won't change. They're used here to set pin numbers:
