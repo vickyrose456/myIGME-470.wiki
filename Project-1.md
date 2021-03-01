@@ -5,6 +5,7 @@ The Goal of this project is to get the user to keep wanting to go back and turn 
 The lights will be blinking until a button is pressed. Once a button has been pressed, a second will go by and the interaction will begin. A random light will keep blinking until the correct button is pushed. 
 
 # Narrative, issues, discoveries, results
+I once again had issues figuring out which wire should be placed in which port and so on. I discovered that there is a function that can choose a random pin, although I did not use it for this project. 
 
 #Process & result photos and video/s. Any video (with title and credits) should be linked and embedded in the blog post.
 
