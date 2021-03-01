@@ -10,8 +10,6 @@ I once again had issues figuring out which wire should be placed in which port a
 # Process & result photos and video/s. Any video (with title and credits) should be linked and embedded in the blog post.
 https://drive.google.com/drive/u/2/folders/1iCf1DQZftRcakvL51QFC7hfyZPQcj792
 
-# circuit diagram/schematic
-
 # citation/s of any inspired-by work and clutch technical references
 
 # Code
