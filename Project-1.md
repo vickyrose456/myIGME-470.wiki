@@ -1,5 +1,5 @@
 # Statement of experience goal
-
+The Goal of this project is to get the user to keep wanting to go back and turn the light off. The blinking will attract them, and then once they start to play, they wont be able to stop. 
 
 # Summary descriptive text
 The lights will be blinking until a button is pressed. Once a button has been pressed, a second will go by and the interaction will begin. A random light will keep blinking until the correct button is pushed. 
