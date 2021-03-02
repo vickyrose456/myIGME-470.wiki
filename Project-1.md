@@ -82,12 +82,22 @@ void loop() {
         if(button1State == HIGH)
         {
           digitalWrite(ledPin1,LOW);
-          delay(2000);
-          num = 1;
+          delay(1000);
+          break;
         }
-      }if(randNum == 2)
+      }else
       {
-        //make led 1 blink until button is pressed
+        num = 3;
+      }
+      
+      }
+      
+      break;
+     case 3:
+     {
+        if(randNum == 2)
+      {
+        //make led 2 blink until button is pressed
         digitalWrite(ledPin2, HIGH);
         delay(100);
         digitalWrite(ledPin2,LOW);
@@ -95,14 +105,17 @@ void loop() {
         if(button2State == HIGH)
         {
           digitalWrite(ledPin2,LOW);
-          delay(4000);
-          num = 1;
+          delay(1000);
+          num = 2;
         }
-      }
-      
-     
+        
+      }else
+      {
+        num = 2;
+       }
       break;
     }
+    
   }
   
   
