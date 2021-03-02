@@ -11,7 +11,7 @@ Once I had all of the wires, buttons and LED's connected to the board, I had a h
 https://drive.google.com/drive/u/2/folders/1iCf1DQZftRcakvL51QFC7hfyZPQcj792
 
 # citation/s of any inspired-by work and clutch technical references
-Code on how set a timer for the light was found here: https://www.instructables.com/Coding-Timers-and-Delays-in-Arduino/
+
 
 # Code
 
