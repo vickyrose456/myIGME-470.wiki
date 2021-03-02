@@ -130,7 +130,7 @@ void loop() {
       //you win start over
       digitalWrite(ledPin1, HIGH);
       digitalWrite(ledPin2, HIGH);
-      delay(100);
+      delay(3000);
       wins = 0;
       num = 1;
       break;
