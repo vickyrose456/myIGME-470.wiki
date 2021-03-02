@@ -10,8 +10,6 @@ Once I had all of the wires, buttons and LED's connected to the board, I had a h
 # Process & result photos and video/s. Any video (with title and credits) should be linked and embedded in the blog post.
 https://drive.google.com/drive/u/2/folders/1iCf1DQZftRcakvL51QFC7hfyZPQcj792
 
-# citation/s of any inspired-by work and clutch technical references
-
 
 # Code
 
