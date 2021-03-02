@@ -15,7 +15,6 @@ https://drive.google.com/drive/u/2/folders/1iCf1DQZftRcakvL51QFC7hfyZPQcj792
 
 # Code
 
-
 // constants won't change. They're used here to set pin numbers:
 const int buttonPin1 = 2;     // the number of the pushbutton pin
 const int ledPin1 =  5;      // the number of the LED pin
@@ -29,6 +28,8 @@ int button2State = 0;
 int randNum = 0;
 //num for the switch statement
 int num = 1;
+//win 5 times, then you win game
+int wins = 0;
 
 
 void setup() {
@@ -67,11 +68,16 @@ void loop() {
     if(button1State == HIGH || button2State==HIGH)
     {
       num = 2;
+      break;
     }
+    else{num = 1;}
       break;
     }
     case 2:
     {
+      if(wins == 5)
+      {num = 4;
+      break;}
       if(randNum == 1)
       {
         //make led 1 blink until button is pressed
@@ -83,18 +89,23 @@ void loop() {
         {
           digitalWrite(ledPin1,LOW);
           delay(1000);
+          num = 2;
+          wins++;
           break;
         }
       }else
       {
         num = 3;
       }
-      
+        break;
       }
       
       break;
      case 3:
      {
+      if(wins == 5)
+      {num = 4;
+      break;}
         if(randNum == 2)
       {
         //make led 2 blink until button is pressed
@@ -106,17 +117,25 @@ void loop() {
         {
           digitalWrite(ledPin2,LOW);
           delay(1000);
+          wins++;
           num = 2;
+          break;
         }
-        
       }else
       {
         num = 2;
        }
       break;
     }
-    
-  }
-  
-  
-}
+    case 4:
+    {
+      //you win start over
+      digitalWrite(ledPin1, HIGH);
+      digitalWrite(ledPin2, HIGH);
+      delay(100);
+      wins = 0;
+      num = 1;
+      break;
+      }
+  }//end of switch
+}//end of loop
