@@ -2,7 +2,7 @@
 The Goal of this project is to get the user to keep wanting to go back and turn the light off. The blinking will attract them, and then once they start to play, they wont be able to stop. 
 
 # Summary descriptive text
-The lights will be blinking until a button is pressed. Once a button has been pressed, 2 seconds will go by and the interaction will begin. A random light will keep blinking until the correct button is pushed. Once you click the button that corresponds to the light, you win and the game will start over.
+The lights will be blinking until a button is pressed. Once a button has been pressed, 2 seconds will go by and the interaction will begin. A random light will keep blinking until the correct button is pushed. Once you click the button that corresponds to the light, you get a point. Once you get 5 points, you win and the game will start over. To show that you won, the lights will stay on for a few seconds and then start blinking again.
 
 # Narrative, issues, discoveries, results
 Once I had all of the wires, buttons and LED's connected to the board, I had a hard time figuring out how to make the LED's stop blinking when a button was pushed. Eventually, I figured out my problem was my wiring.
