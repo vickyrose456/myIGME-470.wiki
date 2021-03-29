@@ -1,14 +1,14 @@
 # Project 2 - Victoria Olivieri
 
 ***
-##Statement of experience goal
+## Statement of experience goal
 
-##Summary descriptive text
+## Summary descriptive text
 
-##Narrative, issues, discoveries, results
+## Narrative, issues, discoveries, results
 
-##Process & result photos and video/s. Any video (with title and credits) should be linked and embedded in the blog post.
+## Process & result photos and video/s. Any video (with title and credits) should be linked and embedded in the blog post.
 
-##Code and circuit diagram/schematic
+## Code and circuit diagram/schematic
 
-##Citation/s of any inspired-by work and clutch technical references
+## Citation/s of any inspired-by work and clutch technical references
