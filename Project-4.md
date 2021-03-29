@@ -2,6 +2,8 @@
 
 ***
 ## Statement of experience goal
+The goal of this project was to make a 
+***
 
 ## Summary descriptive text
 
