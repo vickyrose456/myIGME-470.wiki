@@ -23,30 +23,38 @@ Victoria Olivieri Project 2
 When the sensor senses movement, the respective light will turn on
 */
 const int ledpin1 = 17; //White LED
+
 const int ledpin2 =  19;      //Yellow LED
+
 const int ledpin3 = 2;  //Red LED
+
 const int vSensor = 16;
 
 
 // the setup function runs once when you press reset or power the board
-void setup() {
+void setup() 
+{
   // initialize digital pin LED_BUILTIN as an output.
+
   pinMode(LED_BUILTIN, OUTPUT);
+
   int sensorReading = 0;
+
   int ledState = LOW;
+
   Serial.begin(9600);
-
 }
- 
-
-
 // the loop function runs over and over again forever
-void loop() {                      // wait for a second
+
+void loop() {   
+                   // wait for a second
   digitalWrite(ledpin1, HIGH);   // turn the LED on (HIGH is the voltage level)
+
   digitalWrite(ledpin2, HIGH);   // turn the LED on (HIGH is the voltage level)
+
  digitalWrite(ledpin3, HIGH);
+
  Serial.println(analogRead(vSensor));
+
 }
-
-
 ## Citation/s of any inspired-by work and clutch technical references
