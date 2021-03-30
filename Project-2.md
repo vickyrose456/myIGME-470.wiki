@@ -24,39 +24,46 @@ Victoria Olivieri Project 2
 When the sensor senses movement, the respective light will turn on
 */
 const int ledpin1 = 17; //White LED
-
 const int ledpin2 =  19;      //Yellow LED
-
 const int ledpin3 = 2;  //Red LED
-
-const int vSensor = 16;
-
+const int vSensor = 16; //vibration sensor
+  int sensorVal = 0;  //var for indicating the vibration sensor
 
 // the setup function runs once when you press reset or power the board
-void setup() 
-{
+void setup() {
   // initialize digital pin LED_BUILTIN as an output.
-
   pinMode(LED_BUILTIN, OUTPUT);
-
-  int sensorReading = 0;
-
-  int ledState = LOW;
-
   Serial.begin(9600);
+Serial.write(sensorVal); // write the brightness to the serial port to let p5.js read this value 
 }
+ 
 // the loop function runs over and over again forever
-
-void loop() {   
-                   // wait for a second
-  digitalWrite(ledpin1, HIGH);   // turn the LED on (HIGH is the voltage level)
-
-  digitalWrite(ledpin2, HIGH);   // turn the LED on (HIGH is the voltage level)
-
- digitalWrite(ledpin3, HIGH);
-
- Serial.println(analogRead(vSensor));
-
+void loop() {                      // wait for a second
+  //digitalWrite(ledpin1, HIGH);   // turn the LED on (HIGH is the voltage level)
+  //digitalWrite(ledpin2, HIGH);   // turn the LED on (HIGH is the voltage level)
+  //digitalWrite(ledpin3, HIGH);
+ sensorVal = analogRead(vSensor); //read from vibration sensor
+ Serial.println(analogRead(vSensor)); //print out the reading from sensor
+ 
+ //control the led that turns on based on vibration strength
+ if(sensorVal>0 && sensorVal < 20) //if not moving ->White LED
+ {
+    analogWrite(ledpin1, HIGH);
+ }
+ else if(sensorVal>=25 && sensorVal<=100)//if between 9 and 60 -->Yellow light
+ {
+  analogWrite(ledpin2, HIGH);
+ }
+ else if(sensorVal < 100) //if greater than 100 -->Red light
+ {
+  analogWrite(ledpin3, HIGH);
+ }
+ else
+ {
+  analogWrite(ledpin1, LOW);
+  analogWrite(ledpin2, LOW);
+  analogWrite(ledpin3, LOW);
+ }
 }
 
 ## Citation/s of any inspired-by work and clutch technical references
