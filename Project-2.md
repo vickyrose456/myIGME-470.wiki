@@ -34,7 +34,7 @@ void setup() {
   // initialize digital pin LED_BUILTIN as an output.
   pinMode(LED_BUILTIN, OUTPUT);
   Serial.begin(9600);
-Serial.write(sensorVal); // write the brightness to the serial port to let p5.js read this value 
+  Serial.write(sensorVal); // write the brightness to the serial port to let p5.js read this value 
 }
  
 // the loop function runs over and over again forever
@@ -42,21 +42,24 @@ void loop() {                      // wait for a second
   //digitalWrite(ledpin1, HIGH);   // turn the LED on (HIGH is the voltage level)
   //digitalWrite(ledpin2, HIGH);   // turn the LED on (HIGH is the voltage level)
   //digitalWrite(ledpin3, HIGH);
- sensorVal = analogRead(vSensor); //read from vibration sensor
- Serial.println(analogRead(vSensor)); //print out the reading from sensor
+ sensorVal = analogRead(vSensor/1023.0*5.0); //read from vibration sensor
+ Serial.println(analogRead(vSensor)/1023.0*5.0); //print out the reading from sensor
  
  //control the led that turns on based on vibration strength
- if(sensorVal>0 && sensorVal < 20) //if not moving ->White LED
+ if(sensorVal < 0.01) //if not moving ->White LED
  {
-    analogWrite(ledpin1, HIGH);
+    //analogWrite(ledpin1, HIGH);
+
  }
- else if(sensorVal>=25 && sensorVal<=100)//if between 9 and 60 -->Yellow light
+ else if(sensorVal>=0.01 && sensorVal <= 0.10)//Yellow light
  {
   analogWrite(ledpin2, HIGH);
+
  }
- else if(sensorVal < 100) //if greater than 100 -->Red light
+ else if(sensorVal > 0.10) //-->Red light
  {
   analogWrite(ledpin3, HIGH);
+ 
  }
  else
  {
