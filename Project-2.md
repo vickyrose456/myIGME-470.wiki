@@ -69,4 +69,8 @@ void loop() {                      // wait for a second
  }
 }
 
+***
+
 ## Citation/s of any inspired-by work and clutch technical references
+Information on the disk vibration:
+https://learn.sparkfun.com/tutorials/piezo-vibration-sensor-hookup-guide/all
