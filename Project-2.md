@@ -15,7 +15,8 @@ Originally, I wanted to create a circuit that would take an audio input and dete
 ## Process & result photos and video/s.
 I started off by connecting all the LED's to make sure they were useable and then connected the sensor to make sure I could read the data from the serial to understand what happens as the sensor moves.
 
-
+Photos are in a google drive folder here: 
+https://drive.google.com/drive/folders/1l0CXGZaZMm_By1yaDLcfDBk2Z4wpDZT_?usp=sharing
 
 ## Code and circuit diagram/schematic
 /*
@@ -57,4 +58,5 @@ void loop() {
  Serial.println(analogRead(vSensor));
 
 }
+
 ## Citation/s of any inspired-by work and clutch technical references
