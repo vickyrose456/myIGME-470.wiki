@@ -7,7 +7,7 @@
 4. Michael Ogunwale
 
 ## Objective of the game:
-The goal is for the player to knock down the soda cans using the bottle caps.
+The goal is for the player to continuously hit the cans with the bottle caps until they get knocked down. Once the can is completely knocked over, the can is out of play. Once all the cans are knocked down, the player with the most points wins. 
 
 ## How to get starting creating it:
 To create this game, the soda cans will be set up with tilt sensors on each of them. Therefore, when a bottle cap hits the can and knocks it down, the sensor will be triggered and then the player can receive a point.  
