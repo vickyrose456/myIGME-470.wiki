@@ -23,50 +23,43 @@ https://drive.google.com/drive/folders/1l0CXGZaZMm_By1yaDLcfDBk2Z4wpDZT_?usp=sha
 Victoria Olivieri Project 2
 When the sensor senses movement, the respective light will turn on
 */
-const int ledpin1 = 17; //White LED
-const int ledpin2 =  19;      //Yellow LED
-const int ledpin3 = 2;  //Red LED
-const int vSensor = 16; //vibration sensor
-  int sensorVal = 0;  //var for indicating the vibration sensor
+const int vibr_Pin = 16;
+const int ledpin1 = 19; //yellow led
+const int ledpin2 = 2; //red led
+const int ledpin3 = 17;//white led
 
-// the setup function runs once when you press reset or power the board
-void setup() {
-  // initialize digital pin LED_BUILTIN as an output.
-  pinMode(LED_BUILTIN, OUTPUT);
-  Serial.begin(9600);
-  Serial.write(sensorVal); // write the brightness to the serial port to let p5.js read this value 
+void setup(){
+  pinMode(ledpin1, OUTPUT);
+  pinMode(ledpin2, OUTPUT);
+  pinMode(ledpin3, OUTPUT);
+  pinMode(vibr_Pin, INPUT); //set vibr_Pin input for measurment
+  Serial.begin(9600); //init serial 9600
 }
- 
-// the loop function runs over and over again forever
-void loop() {                      // wait for a second
-  //digitalWrite(ledpin1, HIGH);   // turn the LED on (HIGH is the voltage level)
-  //digitalWrite(ledpin2, HIGH);   // turn the LED on (HIGH is the voltage level)
-  //digitalWrite(ledpin3, HIGH);
- sensorVal = analogRead(vSensor/1023.0*5.0); //read from vibration sensor
- Serial.println(analogRead(vSensor)/1023.0*5.0); //print out the reading from sensor
- 
- //control the led that turns on based on vibration strength
- if(sensorVal < 0.01) //if not moving ->White LED
- {
-    //analogWrite(ledpin1, HIGH);
+void loop(){
+  long measurement = TP_init();
+  delay(50);
+  Serial.println(measurement);
+  //if the measurement is high, turn on the yellow light (User is writing)
+  if (measurement > 1){
+    digitalWrite(ledpin1, HIGH);
+    digitalWrite(ledpin2, LOW);
+    digitalWrite(ledpin3, LOW);
+  }
+  else if (measurement > 2000)
+  {
+    digitalWrite(ledpin2, HIGH);
+    digitalWrite(ledpin1, LOW);
+    digitalWrite(ledpin3, LOW);
+  }
+  else{
+    digitalWrite(ledpin1, LOW); 
+  }
+}
 
- }
- else if(sensorVal>=0.01 && sensorVal <= 0.10)//Yellow light
- {
-  analogWrite(ledpin2, HIGH);
-
- }
- else if(sensorVal > 0.10) //-->Red light
- {
-  analogWrite(ledpin3, HIGH);
- 
- }
- else
- {
-  analogWrite(ledpin1, LOW);
-  analogWrite(ledpin2, LOW);
-  analogWrite(ledpin3, LOW);
- }
+long TP_init(){
+  delay(10);
+  long measurement = pulseIn (vibr_Pin, HIGH);  //wait for the pin to get HIGH and returns measurement
+  return measurement;
 }
 
 ***
