@@ -66,4 +66,4 @@ long TP_init(){
 
 ## Citation/s of any inspired-by work and clutch technical references
 Information on the disk vibration:
-https://learn.sparkfun.com/tutorials/piezo-vibration-sensor-hookup-guide/all
+https://osoyoo.com/2018/11/14/arduino-lesson-vibration-sensor-module/
