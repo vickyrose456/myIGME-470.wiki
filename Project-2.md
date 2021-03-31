@@ -1,4 +1,4 @@
-# Project 2 - Victoria Olivieri
+# Project 2 WIP- Victoria Olivieri 
 
 ***
 ## Statement of experience goal
