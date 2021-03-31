@@ -2,7 +2,7 @@
 
 ## Teammates:
 1. Victoria Olivieri
-2.Chayanne Quezada 
+2. Chayanne Quezada 
 3. Sijal Jaradat
 4. Michael Ogunwale
 
