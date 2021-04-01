@@ -22,9 +22,8 @@ https://drive.google.com/drive/folders/1l0CXGZaZMm_By1yaDLcfDBk2Z4wpDZT_?usp=sha
 /*
 Victoria Olivieri Project 2
 When the sensor senses movement, the respective light will turn on
-*/
-/*
- * Writing LED project - Arduino Code to turn yellow light on when writing
+
+Writing LED project - Arduino Code to turn yellow light on when writing
 */
 
 const int vSensor = 16;
