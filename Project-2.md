@@ -2,7 +2,7 @@
 
 ***
 ## Statement of experience goal
-
+The goal of the project is to capture the essence of someone writing their thoughts down. When the person picks up the pen and starts writing, they clearly have sparked a thought. This thought is portrayed as the yellow light on the Arduino board. Their thoughts are also shown in the form of random digital dots being placed on the JS canvas. I chose yellow/green circles since those colors convey a sense of happiness, optimism, excitement and energy.
 ***
 
 ## Summary descriptive text
