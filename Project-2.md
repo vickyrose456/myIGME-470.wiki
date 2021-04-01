@@ -23,43 +23,43 @@ https://drive.google.com/drive/folders/1l0CXGZaZMm_By1yaDLcfDBk2Z4wpDZT_?usp=sha
 Victoria Olivieri Project 2
 When the sensor senses movement, the respective light will turn on
 */
-const int vibr_Pin = 16;
+/*
+ * Writing LED project
+*/
+const int vSensor = 16;
 const int ledpin1 = 19; //yellow led
 const int ledpin2 = 2; //red led
-const int ledpin3 = 17;//white led
 
 void setup(){
   pinMode(ledpin1, OUTPUT);
   pinMode(ledpin2, OUTPUT);
-  pinMode(ledpin3, OUTPUT);
-  pinMode(vibr_Pin, INPUT); //set vibr_Pin input for measurment
+  pinMode(vSensor, INPUT); //set vSensor input for measurment
   Serial.begin(9600); //init serial 9600
 }
 void loop(){
-  long measurement = TP_init();
+  long vibration = TP_init();
   delay(50);
-  Serial.println(measurement);
+  Serial.println(vibration);
   //if the measurement is high, turn on the yellow light (User is writing)
-  if (measurement > 1){
+  if (vibration >= 1 && vibration<2000){
     digitalWrite(ledpin1, HIGH);
     digitalWrite(ledpin2, LOW);
-    digitalWrite(ledpin3, LOW);
   }
-  else if (measurement > 2000)
+  else if (vibration > 2000)
   {
     digitalWrite(ledpin2, HIGH);
     digitalWrite(ledpin1, LOW);
-    digitalWrite(ledpin3, LOW);
   }
   else{
     digitalWrite(ledpin1, LOW); 
+    digitalWrite(ledpin2, LOW);
   }
 }
 
 long TP_init(){
-  delay(10);
-  long measurement = pulseIn (vibr_Pin, HIGH);  //wait for the pin to get HIGH and returns measurement
-  return measurement;
+  delay(1);
+  long vibration = pulseIn (vSensor, HIGH);  //wait for the pin to get HIGH and returns measurement
+  return vibration;
 }
 
 ***
