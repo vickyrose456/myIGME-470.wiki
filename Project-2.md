@@ -24,43 +24,80 @@ Victoria Olivieri Project 2
 When the sensor senses movement, the respective light will turn on
 */
 /*
- * Writing LED project
+ * Writing LED project - Arduino Code
 */
 const int vSensor = 16;
+
 const int ledpin1 = 19; //yellow led
+
 const int ledpin2 = 2; //red led
 
+
 void setup(){
+
   pinMode(ledpin1, OUTPUT);
+
   pinMode(ledpin2, OUTPUT);
-  pinMode(vSensor, INPUT); //set vSensor input for measurment
+
+  pinMode(vSensor, INPUT); //set vSensor input for vibration
+
   Serial.begin(9600); //init serial 9600
+
 }
-void loop(){
+void loop()
+{
+
   long vibration = TP_init();
+
   delay(50);
+
   Serial.println(vibration);
+
   //if the measurement is high, turn on the yellow light (User is writing)
-  if (vibration >= 1 && vibration<2000){
+
+  if (vibration >= 1 && vibration<2000_
+{
     digitalWrite(ledpin1, HIGH);
+
     digitalWrite(ledpin2, LOW);
+
   }
+
   else if (vibration > 2000)
   {
+
     digitalWrite(ledpin2, HIGH);
+
     digitalWrite(ledpin1, LOW);
+
   }
-  else{
+  else
+{
+
     digitalWrite(ledpin1, LOW); 
+
     digitalWrite(ledpin2, LOW);
+
   }
+
 }
 
-long TP_init(){
+
+long TP_init()
+{
+
   delay(1);
+
   long vibration = pulseIn (vSensor, HIGH);  //wait for the pin to get HIGH and returns measurement
+
   return vibration;
+
 }
+
+
+
+
+
 
 ***
 
