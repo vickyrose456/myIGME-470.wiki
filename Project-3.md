@@ -7,4 +7,5 @@ My idea for this project is to create a system for people to not get distracted 
 My two inputs are going to be a light sensor and an on/off switch. The two outputs I will have are going to be the connection to the tv and 2 lights (green = laptop is on, red = standby)
 
 ## Taxonomy
-### Motivation: The motivation for this project is to keep the user focused. Personally, I tend to get distracted by the TV when I am doing work on my computer so this project will help stay a bit more focused. 
+### Motivation: 
+The motivation for this project is to keep the user focused. Personally, I tend to get distracted by the TV when I am doing work on my computer so this project will help stay a bit more focused. 
