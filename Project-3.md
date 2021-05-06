@@ -13,3 +13,4 @@ The motivation for this project is to keep the user focused. Personally, I tend 
 This one is self-explanatory. The sense of accomplishment comes with the fact that the user will be able to lose TV as a distraction when doing work.
 ### Duty
 The user will be able to take on their responsibility as a student, or any profession that works with a laptop. Without the distraction of Tv, one is able to focus all their energy into the work that they should be completing instead.
+###
