@@ -25,6 +25,29 @@ https://drive.google.com/drive/folders/16vO2NGEDdjexkRMFWkg1bPni5CaI5Nj4?usp=sha
 
 
 
+//#include "arduino_secrets.h"
+/*
+  WiFi Web Server
+
+ A simple web server that shows the value of the analog input pins.
+
+ This example is written for a network using WPA encryption. For
+ WEP or WPA, change the Wifi.begin() call accordingly.
+
+ Circuit:
+ * Analog inputs attached to pins A0 through A5 (optional)
+
+ created 13 July 2010
+ by dlf (Metodo2 srl)
+ modified 31 May 2012
+ by Tom Igoe
+
+ */
+
+#include <SPI.h>
+#include <WiFiNINA.h>
+
+
 // constants won't change. They're used here to set pin numbers:
 const int mySwitch = 2;     // switch
 const int ledPin1 =  5;      // red led
@@ -35,19 +58,59 @@ const int sensor = A1;      //cat sensor
 int switchState = 0;         // variable for reading the switch status
 int sensorState = 0;
 float cat;
-boolean catPoop = false;
+
+///////please enter your sensitive data in the Secret tab/arduino_secrets.h
+char ssid[] = SECRET_SSID;        // your network SSID (name)
+char pass[] = SECRET_PASS;    // your network password (use for WPA, or use as key for WEP)
+int keyIndex = 0;                 // your network key Index number (needed only for WEP)
+
+int status = WL_IDLE_STATUS;
+
+WiFiServer server(80);
 
 void setup() {
-  // initialize the LED pin as an output:
+  // initialize the LED pin as an output: (red)
   pinMode(ledPin1, OUTPUT);
   // initialize the switch pin as an input:
   pinMode(mySwitch, INPUT);
-  //cat sensor
+  //cat in box sensor
   pinMode(sensor, INPUT);
-  //led 2
+  //led 2(yellow)
   pinMode(ledPin2, OUTPUT);
+  
+  //Initialize serial and wait for port to open:
   Serial.begin(9600);
+  while (!Serial) {
+    ; // wait for serial port to connect. Needed for native USB port only
+  }
+
+  // check for the WiFi module:
+  if (WiFi.status() == WL_NO_MODULE) {
+    Serial.println("Communication with WiFi module failed!");
+    // don't continue
+    while (true);
+  }
+
+  String fv = WiFi.firmwareVersion();
+  if (fv < WIFI_FIRMWARE_LATEST_VERSION) {
+    Serial.println("Please upgrade the firmware");
+  }
+
+  // attempt to connect to Wifi network:
+  while (status != WL_CONNECTED) {
+    Serial.print("Attempting to connect to SSID: ");
+    Serial.println(ssid);
+    // Connect to WPA/WPA2 network. Change this line if using open or WEP network:
+    status = WiFi.begin(ssid, pass);
+
+    // wait 10 seconds for connection:
+    delay(10000);
+  }
+  server.begin();
+  // you're connected now, so print out the status:
+  printWifiStatus();
 }
+
 
 void loop() {
   // read the state of the switch value:
@@ -58,34 +121,113 @@ void loop() {
   if (switchState == HIGH) {
     // turn LED on:
     digitalWrite(ledPin1, LOW);
-    //digitalWrite(ledPin2, LOW);
-  //if the switch is on check for sensor read
 
-  // check if the cat sensor is seeing cat. If it is, turn on/off tv accordingly
+  // get reading for how far cat is
   int cat_val = analogRead(sensor);
   Serial.println(cat_val); //amount of cat being sensed 
   delay(100);
 
-  //if the amount of cat is 0-5(very minimal), that means the laptop is shut and the tv can be turned on
-  //otherwise, the tv will be turned off if it is on. 
+  
+  //start the html dialog
+  // listen for incoming clients
+  WiFiClient client = server.available();
+  
+  if (client) {
+    Serial.println("new client");
+    // an http request ends with a blank line
+    boolean currentLineIsBlank = true;
+
+while (client.connected()) {
+      if (client.available()) {
+        char c = client.read();
+        Serial.write(c);
+        //check if the cat is in the litter box
+
+
+//if the amount of cat is greater than 400(high), that means the cat is going potty
+  //otherwise, the cat is not in the litter box. 
     if(cat_val>400)
     {
       //the cat is in the litter box. Display that on the screen
       digitalWrite(ledPin2, HIGH); 
+       // if you've gotten to the end of the line (received a newline
+        // character) and the line is blank, the http request has ended,
+        // so you can send a reply
+        if (c == '\n' && currentLineIsBlank) {
+          // send a standard http response header
+          client.println("HTTP/1.1 200 OK");
+          client.println("Content-Type: text/html");
+          client.println("Connection: close");  // the connection will be closed after completion of the response
+          client.println("Refresh: 5");  // refresh the page automatically every 5 sec
+          client.println();
+          client.println("<!DOCTYPE HTML>");
+          client.println("<html>");
+          // output the value of each analog input pin
+          int analogChannel = 15;
+          //for (int analogChannel = 0; analogChannel < 6; analogChannel++) {
+            int sensorReading = analogRead(analogChannel);
+            ///client.print("analog input ");
+            //client.print(analogChannel);
+            //client.print(" is ");
+            //client.print(sensorReading);
+            //client.println("<br />");
+            if(sensorReading >400)
+            {
+              client.println("Baloo is in the litter box!");
+              }
+          //}
+          client.println("</html>");
+          break;
+        }
+        if (c == '\n') {
+          // you're starting a new line
+          currentLineIsBlank = true;
+        } else if (c != '\r') {
+          // you've gotten a character on the current line
+          currentLineIsBlank = false;
+        }
+      
     }else
     {
       digitalWrite(ledPin2, LOW);
     }
+
+      }//end client available
+    }
+    // give the web browser time to receive the data
+    delay(1);
+
+    // close the connection:
+    client.stop();
+    Serial.println("client disconnected");
+  }
+//else the switch is off, turn on standby light. turn off everything else
   } else {
     // turn yellow LED off. Turn the standby red led back on
     digitalWrite(ledPin1, HIGH); 
     digitalWrite(ledPin2, LOW);
   }
-
-  
-
-  
+ 
 }
+
+
+void printWifiStatus() {
+  // print the SSID of the network you're attached to:
+  Serial.print("SSID: ");
+  Serial.println(WiFi.SSID());
+
+  // print your board's IP address:
+  IPAddress ip = WiFi.localIP();
+  Serial.print("IP Address: ");
+  Serial.println(ip);
+
+  // print the received signal strength:
+  long rssi = WiFi.RSSI();
+  Serial.print("signal strength (RSSI):");
+  Serial.print(rssi);
+  Serial.println(" dBm");
+}
+
 
 ## Taxonomy
 ### Motivation: 
