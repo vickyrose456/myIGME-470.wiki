@@ -2,13 +2,13 @@
 
 ***
 ## Idea:
-My idea for this project is to create a system for people to not get distracted by the TV when they are doing work. I want to use the Arduino to determine if my laptop is on or not by using a light sensor. The sensor wont receive any light when the laptop is shut and when it is open it will. When the laptop is open, that means the user should be doing work and not watching tv. My goal is to be able to turn the tv off when the laptop is open.
+My original idea for this project is to create a system for people to not get distracted by the TV when they are doing work. I want to use the Arduino to determine if my laptop is on or not by using a light sensor. The sensor wont receive any light when the laptop is shut and when it is open it will. When the laptop is open, that means the user should be doing work and not watching tv. My goal is to be able to turn the tv off when the laptop is open.
 
 My two inputs are going to be a light sensor and an on/off switch. The two outputs I will have are going to be the connection to the tv and 2 lights (green = laptop is open(tv is off), red = standby(laptop is closed, TV is on)
 
 
 ## Working on the project:
-Setting of the board for the inputs was fairly simple. I ran into an issue when setting up the ambient light sensor at first. The serial would constantly be outputting 1023, but I made an error in the wiring. Once that was fixed, the light sensor worked fine. The brightness of my laptop has to be completely up for the light sensor not to read 0 though. 
+Setting of the board for the inputs was fairly simple. I ran into an issue when setting up the ambient light sensor at first. The serial would constantly be outputting 1023, but I made an error in the wiring. Once that was fixed, the light sensor worked fine. The brightness of my laptop has to be completely up for the light sensor not to read 0 though. I ran into a lot of issues trying to connect my tv to my arduino through my web server, so I decided to go a different route. Since the kit does not come with an IR reader to replace the tv remote, I decided to connect my arduino to my phone. 
 
 ## Sources
 For help with the light sensor when I was having issues, I took a look at this site: 
@@ -17,11 +17,12 @@ I also used code from week 12 to connect to my wifi for this project.
 
 ## Code:
 
+
 // constants won't change. They're used here to set pin numbers:
 const int mySwitch = 2;     // switch
 const int ledPin1 =  5;      // red led
 const int ledPin2 = 6;        //yellow led
-const int sensor = A0;      //light sensor
+const int sensor = A1;      //light sensor
 
 // variables will change:
 int switchState = 0;         // variable for reading the switch status
@@ -49,21 +50,32 @@ void loop() {
   // check if the switch is on. If it is, then the "on" light turns on (you should be working -> Red Light)
   if (switchState == HIGH) {
     // turn LED on:
-    digitalWrite(ledPin1, HIGH);
+    digitalWrite(ledPin1, LOW);
     //digitalWrite(ledPin2, LOW);
-  } else {
-    // turn LED off:
-    digitalWrite(ledPin1, LOW); 
-    //digitalWrite(ledPin2, HIGH);
-  }
+  //if the switch is on check for sensor read
 
   // check if the light sensor is seeing light. If it is, turn on/off tv accordingly
   int light_val = analogRead(sensor);
   Serial.println(light_val); //amount of light being sensed 
   delay(100);
 
-  //if the amount of light is 0, that means the laptop is shut and the tv can be turned on
+  //if the amount of light is 0-5(very minimal), that means the laptop is shut and the tv can be turned on
   //otherwise, the tv will be turned off if it is on. 
+    if(light_val>10)
+    {
+      //the laptop light is on. Turn the tv off if it is on.
+      digitalWrite(ledPin2, HIGH); 
+    }else
+    {
+      digitalWrite(ledPin2, LOW);
+    }
+  } else {
+    // turn LED off:
+    digitalWrite(ledPin1, HIGH); 
+    digitalWrite(ledPin2, LOW);
+  }
+
+  
 
   
 }
