@@ -241,7 +241,9 @@ void printWifiStatus() {
 The motivation for this project was originally to keep the user focused. Personally, I tend to get distracted by the TV when I am doing work on my computer so this project will help stay a bit more focused. After changing my idea, the motivation of this project is to keep up with when my cat uses the litter box. Sometimes, I forget to change it and his poop piles up after a while, so this is a good reminder to clean his litter box. 
 
 ### Accomplishment:
-This one is self-explanatory. The sense of accomplishment comes with the fact that the user will be able to lose TV as a distraction when doing work.
+When the user sees that the cat has entered the litter box, the user knows to clean the box and so a sense of accomplishment would be knowing the litter box is clean for your kitty. 
+
 ### Duty
-The user will be able to take on their responsibility as a student, or any profession that works with a laptop. Without the distraction of Tv, one is able to focus all their energy into the work that they should be completing instead.
+The user will be able to take on their responsibility as a fur parent. When doing work on the computer all day, sometimes I get distracted and don't always clean the litter box. This project will allow me to always be reminded to clean the litter box fulfilling my duty as a pet owner.
+
 ###
