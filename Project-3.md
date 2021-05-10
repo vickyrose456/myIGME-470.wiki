@@ -12,6 +12,56 @@ Setting of the board for the inputs was fairly simple. I ran into an issue when 
 
 ## Code:
 
+// constants won't change. They're used here to set pin numbers:
+const int mySwitch = 2;     // switch
+const int ledPin1 =  5;      // red led
+const int ledPin2 = 6;        //yellow led
+const int sensor = A0;      //light sensor
+
+// variables will change:
+int switchState = 0;         // variable for reading the switch status
+int sensorState = 0;
+float light;
+boolean tvOn = false;
+
+void setup() {
+  // initialize the LED pin as an output:
+  pinMode(ledPin1, OUTPUT);
+  // initialize the switch pin as an input:
+  pinMode(mySwitch, INPUT);
+  //light sensor
+  pinMode(sensor, INPUT);
+  //led 2
+  pinMode(ledPin2, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  // read the state of the switch value:
+  switchState = digitalRead(mySwitch);
+  sensorState = digitalRead(sensor);
+
+  // check if the switch is on. If it is, then the "on" light turns on (you should be working -> Red Light)
+  if (switchState == HIGH) {
+    // turn LED on:
+    digitalWrite(ledPin1, HIGH);
+    //digitalWrite(ledPin2, LOW);
+  } else {
+    // turn LED off:
+    digitalWrite(ledPin1, LOW); 
+    //digitalWrite(ledPin2, HIGH);
+  }
+
+  // check if the light sensor is seeing light. If it is, turn on/off tv accordingly
+  int light_val = analogRead(sensor);
+  Serial.println(light_val); //amount of light being sensed 
+  delay(100);
+
+  //if the amount of light is 0, that means the laptop is shut and the tv can be turned on
+  //otherwise, the tv will be turned off if it is on. 
+
+  
+}
 
 ## Taxonomy
 ### Motivation: 
