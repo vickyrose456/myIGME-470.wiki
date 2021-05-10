@@ -1,4 +1,4 @@
-# Project 3 - Experience Taxonomy
+# Project 3 
 
 ***
 ## Idea:
