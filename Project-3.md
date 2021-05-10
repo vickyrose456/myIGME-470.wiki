@@ -9,7 +9,7 @@ My two inputs are going to be a light sensor and an on/off switch. The two outpu
 
 ## Working on the project:
 
-## Code
+## Code:
 
 
 ## Taxonomy
