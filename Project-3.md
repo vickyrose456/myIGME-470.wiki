@@ -4,6 +4,9 @@
 ## Idea:
 My original idea for this project is to create a system for people to not get distracted by the TV when they are doing work. I want to use the Arduino to determine if my laptop is on or not by using a light sensor. The sensor wont receive any light when the laptop is shut and when it is open it will. When the laptop is open, that means the user should be doing work and not watching tv. My goal is to be able to turn the tv off when the laptop is open.
 
+### New Idea:
+After a lot of issues trying to connect my arduino to my TV, I decided to go a different route. My new idea for my project is to sense when my cat is in the litter box using a distance sensor. The lights
+
 My two inputs are going to be a light sensor and an on/off switch. The two outputs I will have are going to be the connection to the tv and 2 lights (green = laptop is open(tv is off), red = standby(laptop is closed, TV is on)
 
 
@@ -14,6 +17,9 @@ Setting of the board for the inputs was fairly simple. I ran into an issue when 
 For help with the light sensor when I was having issues, I took a look at this site: 
 https://create.arduino.cc/projecthub/anasdalintakam/ambient-light-sensor-with-arduino-2a0e9d
 I also used code from week 12 to connect to my wifi for this project.
+
+## Photos of board/progress
+https://drive.google.com/drive/folders/16vO2NGEDdjexkRMFWkg1bPni5CaI5Nj4?usp=sharing
 
 ## Code:
 
