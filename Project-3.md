@@ -24,24 +24,25 @@ https://drive.google.com/drive/folders/16vO2NGEDdjexkRMFWkg1bPni5CaI5Nj4?usp=sha
 ## Code:
 
 
+
 // constants won't change. They're used here to set pin numbers:
 const int mySwitch = 2;     // switch
 const int ledPin1 =  5;      // red led
 const int ledPin2 = 6;        //yellow led
-const int sensor = A1;      //light sensor
+const int sensor = A1;      //cat sensor
 
 // variables will change:
 int switchState = 0;         // variable for reading the switch status
 int sensorState = 0;
-float light;
-boolean tvOn = false;
+float cat;
+boolean catPoop = false;
 
 void setup() {
   // initialize the LED pin as an output:
   pinMode(ledPin1, OUTPUT);
   // initialize the switch pin as an input:
   pinMode(mySwitch, INPUT);
-  //light sensor
+  //cat sensor
   pinMode(sensor, INPUT);
   //led 2
   pinMode(ledPin2, OUTPUT);
@@ -53,30 +54,30 @@ void loop() {
   switchState = digitalRead(mySwitch);
   sensorState = digitalRead(sensor);
 
-  // check if the switch is on. If it is, then the "on" light turns on (you should be working -> Red Light)
+  // check if the switch is on. If it is, then the "on" cat turns on (you should be working -> Red cat)
   if (switchState == HIGH) {
     // turn LED on:
     digitalWrite(ledPin1, LOW);
     //digitalWrite(ledPin2, LOW);
   //if the switch is on check for sensor read
 
-  // check if the light sensor is seeing light. If it is, turn on/off tv accordingly
-  int light_val = analogRead(sensor);
-  Serial.println(light_val); //amount of light being sensed 
+  // check if the cat sensor is seeing cat. If it is, turn on/off tv accordingly
+  int cat_val = analogRead(sensor);
+  Serial.println(cat_val); //amount of cat being sensed 
   delay(100);
 
-  //if the amount of light is 0-5(very minimal), that means the laptop is shut and the tv can be turned on
+  //if the amount of cat is 0-5(very minimal), that means the laptop is shut and the tv can be turned on
   //otherwise, the tv will be turned off if it is on. 
-    if(light_val>10)
+    if(cat_val>400)
     {
-      //the laptop light is on. Turn the tv off if it is on.
+      //the cat is in the litter box. Display that on the screen
       digitalWrite(ledPin2, HIGH); 
     }else
     {
       digitalWrite(ledPin2, LOW);
     }
   } else {
-    // turn LED off:
+    // turn yellow LED off. Turn the standby red led back on
     digitalWrite(ledPin1, HIGH); 
     digitalWrite(ledPin2, LOW);
   }
