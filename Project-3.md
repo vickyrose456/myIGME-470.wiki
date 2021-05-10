@@ -10,6 +10,11 @@ My two inputs are going to be a light sensor and an on/off switch. The two outpu
 ## Working on the project:
 Setting of the board for the inputs was fairly simple. I ran into an issue when setting up the ambient light sensor at first. The serial would constantly be outputting 1023, but I made an error in the wiring. Once that was fixed, the light sensor worked fine. The brightness of my laptop has to be completely up for the light sensor not to read 0 though. 
 
+## Sources
+For help with the light sensor when I was having issues, I took a look at this site: 
+https://create.arduino.cc/projecthub/anasdalintakam/ambient-light-sensor-with-arduino-2a0e9d
+I also used code from week 12 to connect to my wifi for this project.
+
 ## Code:
 
 // constants won't change. They're used here to set pin numbers:
