@@ -238,12 +238,19 @@ void printWifiStatus() {
 
 ## Taxonomy
 ### Motivation: 
-The motivation for this project was originally to keep the user focused. Personally, I tend to get distracted by the TV when I am doing work on my computer so this project will help stay a bit more focused. After changing my idea, the motivation of this project is to keep up with when my cat uses the litter box. Sometimes, I forget to change it and his poop piles up after a while, so this is a good reminder to clean his litter box. 
+The motivation for this project was originally to keep the user focused. Personally, I tend to get distracted by the TV when I am doing work on my computer so this project will help stay a bit more focused. After changing my idea, the motivation of this project is to keep up with when my cat uses the litter box. Sometimes, I forget to change it and his poop piles up after a while, so this is a good reminder to clean his litter box.
+
+### Expectations:
+The expectation is to go from not cleaning the litter box as often, to always making sure the litter box is clean.
+
+### Time/Speed:
+The timing/speed should align with the time that the cat enters the litter box.
+
+### Periodicity:
+The program should run constantly while the switch is on so that the user knows each time the cat uses the litter box.  
 
 ### Accomplishment:
 When the user sees that the cat has entered the litter box, the user knows to clean the box and so a sense of accomplishment would be knowing the litter box is clean for your kitty. 
 
 ### Duty
 The user will be able to take on their responsibility as a fur parent. When doing work on the computer all day, sometimes I get distracted and don't always clean the litter box. This project will allow me to always be reminded to clean the litter box fulfilling my duty as a pet owner.
-
-###
