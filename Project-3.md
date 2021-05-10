@@ -4,10 +4,17 @@
 ## Idea:
 My original idea for this project is to create a system for people to not get distracted by the TV when they are doing work. I want to use the Arduino to determine if my laptop is on or not by using a light sensor. The sensor wont receive any light when the laptop is shut and when it is open it will. When the laptop is open, that means the user should be doing work and not watching tv. My goal is to be able to turn the tv off when the laptop is open.
 
+My two inputs are going to be a light sensor and an on/off switch. The two outputs I will have are going to be the connection to the tv and 2 lights (green = laptop is open(tv is off), red = standby(laptop is closed, TV is on)
+
 ### New Idea:
 After a lot of issues trying to connect my arduino to my TV, I decided to go a different route. My new idea for my project is to sense when my cat is in the litter box using a distance sensor. The led lights will have the same concept as the original idea. 
 
-My two inputs are going to be a light sensor and an on/off switch. The two outputs I will have are going to be the connection to the tv and 2 lights (green = laptop is open(tv is off), red = standby(laptop is closed, TV is on)
+### The 2 inputs for this project are: 
+1. The switch to turn the application on/ off.
+2. The distance sensor to determine if the cat is in the litter box.
+### The 2 outputs are: 
+1. The LED lights (red = standby, yellow = the cat is in the litter box). 
+2. The output to the html page
 
 
 ## Working on the project:
@@ -231,7 +238,8 @@ void printWifiStatus() {
 
 ## Taxonomy
 ### Motivation: 
-The motivation for this project is to keep the user focused. Personally, I tend to get distracted by the TV when I am doing work on my computer so this project will help stay a bit more focused. 
+The motivation for this project was originally to keep the user focused. Personally, I tend to get distracted by the TV when I am doing work on my computer so this project will help stay a bit more focused. After changing my idea, the motivation of this project is to keep up with when my cat uses the litter box. Sometimes, I forget to change it and his poop piles up after a while, so this is a good reminder to clean his litter box. 
+
 ### Accomplishment:
 This one is self-explanatory. The sense of accomplishment comes with the fact that the user will be able to lose TV as a distraction when doing work.
 ### Duty
