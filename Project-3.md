@@ -11,7 +11,7 @@ My two inputs are going to be a light sensor and an on/off switch. The two outpu
 
 
 ## Working on the project:
-Setting of the board for the inputs was fairly simple. I ran into an issue when setting up the ambient light sensor at first. The serial would constantly be outputting 1023, but I made an error in the wiring. Once that was fixed, the light sensor worked fine. The brightness of my laptop has to be completely up for the light sensor not to read 0 though. I ran into a lot of issues trying to connect my tv to my arduino through my web server, so I decided to go a different route. Since the kit does not come with an IR reader to replace the tv remote, I decided to connect my arduino to my phone. 
+Setting of the board for the inputs was fairly simple. I ran into an issue when setting up the ambient light sensor at first. The serial would constantly be outputting 1023, but I made an error in the wiring. Once that was fixed, the light sensor worked fine. The brightness of my laptop has to be completely up for the light sensor not to read 0 though. I ran into a lot of issues trying to connect my tv to my arduino through my web server, so I decided to go a different route. Since the kit does not come with an IR reader to replace the tv remote, I decided to connect my arduino to my phone. I started using the blynk application, but needed an esp piece that I did not have, so I could not continue with this idea. Eventually I completely changed it up with my new idea stated above. 
 
 ## Sources
 For help with the light sensor when I was having issues, I took a look at this site: 
