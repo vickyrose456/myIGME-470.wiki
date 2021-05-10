@@ -4,7 +4,7 @@ I wanted to create a board that had a touch sensor, a red light, a switch and a 
 # Discoveries/Confusions
 It was challenging at some points on where to plug things in to get the Arduino to be functional. I had a problem with my wire, so I also had some trouble knowing if the code was working. Once I got a new wire to plug in my Arduino I had more success. The main confusion was knowing which input/output belonged to which number port. Another confusion that I had was after I set up everything and got the ports completed, If the switch was turned off, then the sensor would not work and the Arduino would disconnect. 
 
-#Code:
+# Code:
 
 // constants won't change. They're used here to set pin numbers:
 const int buttonPin1 = 2;     // the number of the pushbutton pin
@@ -50,7 +50,7 @@ void loop() {
     digitalWrite(ledPin2, LOW);
   }
 }
-#Images:
+# Images:
 
 Switch with blue light. (Before I got new wires)
 ![](https://drive.google.com/file/d/1IuAbzvoKZzI7gKRax9L16WF7OuTB25iT/view?usp=sharing)
